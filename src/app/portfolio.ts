@@ -1,0 +1,140 @@
+export const profile = {
+  name: "Abraham Belayneh",
+  role: "Software engineer, designer, and photographer",
+  city: "San Francisco",
+  email: "abraham@alumni.caltech.edu",
+  resume: "/resume.pdf",
+  links: {
+    github: "https://github.com/Rezatachi",
+    linkedin: "https://linkedin.com/in/abraham-belayneh",
+    altera: "https://alterastudios.org/",
+    huggingFace: "https://huggingface.co/abr10",
+  },
+  bio: [
+    "I’m a software engineer, designer, and photographer based in San Francisco. At Snap, I work on the iOS systems behind media delivery, storage, and network diagnostics.",
+    "Outside of engineering, I photograph people and places through ALTERA Studios. I’m also exploring how creative tools can give people more control over the images they make.",
+  ],
+} as const;
+
+type WorkItem = {
+  id: string;
+  title: string;
+  organization: string;
+  date: string;
+  contribution: string;
+  link: { label: string; href: string };
+};
+
+type WorkGroup = {
+  id: string;
+  label: string;
+  items: WorkItem[];
+};
+
+const snap = { label: "Snap company site", href: "https://www.snap.com/" };
+const nvidia = {
+  label: "NVIDIA company site",
+  href: "https://www.nvidia.com/en-us/",
+};
+
+export const workGroups: WorkGroup[] = [
+  {
+    id: "experience",
+    label: "Experience",
+    items: [
+      {
+        id: "snap-ios",
+        organization: "Snap",
+        title: "Software Engineer",
+        date: "2025–present",
+        contribution:
+          "I build iOS networking, media delivery, storage, and diagnostics systems for Snapchat. A storage cleanup system I shipped to 8.2 million users reduced app storage usage by 26% at the 90th percentile.",
+        link: snap,
+      },
+      {
+        id: "snap-client-foundation",
+        organization: "Snap",
+        title: "Client Foundation Intern",
+        date: "2024",
+        contribution:
+          "I contributed to Snapchat’s native iPad app and integrated real-time page metrics so developers could see how their features performed.",
+        link: snap,
+      },
+      {
+        id: "nvidia-optimization",
+        organization: "NVIDIA",
+        title: "Cloud Optimization Intern",
+        date: "2023",
+        contribution:
+          "I built tools for more than 2,000 employees to find available machines and manage leases. Average lease time fell by 20% and equipment downtime by 15%.",
+        link: nvidia,
+      },
+      {
+        id: "nvidia-infrastructure",
+        organization: "NVIDIA",
+        title: "Cloud Infrastructure Intern",
+        date: "2022",
+        contribution:
+          "I used Docker and React to automate page generation for a cloud service’s web interface, cutting deployment pipeline load time by 70%.",
+        link: nvidia,
+      },
+    ],
+  },
+  {
+    id: "creative-work",
+    label: "Creative Work",
+    items: [
+      {
+        id: "altera-studios",
+        organization: "ALTERA Studios",
+        title: "Photography & visual media",
+        date: "Independent",
+        contribution:
+          "I make photographs and visual media for artists, brands, and the communities around them, with an emphasis on mood and composition.",
+        link: { label: "Visit ALTERA Studios", href: profile.links.altera },
+      },
+    ],
+  },
+  {
+    id: "building-next",
+    label: "Explorations",
+    items: [
+      {
+        id: "personal-ai",
+        organization: "Personal tools",
+        title: "Personal AI tools",
+        date: "Exploring",
+        contribution:
+          "I’m exploring how an agent might turn scattered notes into a plan, or help someone think through a decision.",
+        link: {
+          label: "Hugging Face profile",
+          href: profile.links.huggingFace,
+        },
+      },
+      {
+        id: "creative-playgrounds",
+        organization: "Visual systems",
+        title: "Creative model playgrounds",
+        date: "Exploring",
+        contribution:
+          "I’m interested in how artists might use image understanding and model controls to translate a mood into a visual direction.",
+        link: {
+          label: "Hugging Face Spaces",
+          href: profile.links.huggingFace + "/spaces",
+        },
+      },
+      {
+        id: "ai-interfaces",
+        organization: "Applied AI",
+        title: "Product-facing AI demos",
+        date: "Exploring",
+        contribution:
+          "I’m exploring interface choices that make a model’s behavior easier to understand and adjust.",
+        link: {
+          label: "Hugging Face model profile",
+          href: profile.links.huggingFace + "/models",
+        },
+      },
+    ],
+  },
+];

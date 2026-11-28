@@ -1,0 +1,33 @@
+.field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #33474c;
+  --field-paper: var(--background, #f7f5ee);
+}
+.field svg,
+.field canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.field svg {
+  fill: var(--field-paper);
+  stroke: currentColor;
+}
+.field:has(canvas[data-ready]) svg {
+  visibility: hidden;
+}
+:global(html[data-theme="dark"]) .field {
+  color: #b9ced2;
+}
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .field {
+    color: #b9ced2;
+  }
+}
+.field canvas:not([data-ready]) {
+  visibility: hidden;
+}

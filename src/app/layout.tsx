@@ -1,37 +1,34 @@
 import type { Metadata } from "next";
-import { Roboto_Condensed, Playfair_Display } from "next/font/google";
-import WavyParticles from "@/app/WavyBackground";
 import "./globals.css";
 
-const roboto = Roboto_Condensed({
-  subsets: ["latin"],
-  variable: "--font-roboto",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair",
-});
-
+const description =
+  "Abraham Belayneh is a software engineer, designer and photographer based in San Francisco.";
 export const metadata: Metadata = {
-  title: "Abraham Belayneh Portfolio",
-  description: "Personal site of Abraham Belayneh — designer, developer, photographer",
+  metadataBase: new URL("https://my-port-one-xi.vercel.app"),
+  title: "Abraham Belayneh | Engineering & visual work",
+  description,
+  openGraph: {
+    title: "Abraham Belayneh",
+    description,
+    images: ["/portfolio-preview.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Abraham Belayneh",
+    description,
+    images: ["/portfolio-preview.png"],
+  },
 };
-
-export default function RootLayout({
+const initialize = `try{const t=localStorage.getItem('appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='paused')document.documentElement.dataset.paused='true'}catch{}`;
+export default function Layout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${roboto.variable} ${playfair.variable} font-sans`}>
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-          <WavyParticles />
-        </div>
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initialize }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
