@@ -9,6 +9,18 @@ export default function Projects() {
     >
       <header className="section-heading">
         <h2 id="work-title">Work index</h2>
+        <div
+          className="work-shortcuts"
+          role="group"
+          aria-label="Jump to work category"
+        >
+          {workGroups.map((group) => (
+            <a key={group.id} href={"#" + group.id}>
+              {group.label}{" "}
+              <sup>{String(group.items.length).padStart(2, "0")}</sup>
+            </a>
+          ))}
+        </div>
       </header>
       {workGroups.map((group) => (
         <section

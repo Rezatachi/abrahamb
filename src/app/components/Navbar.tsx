@@ -90,9 +90,19 @@ export default function Navbar() {
         aria-label={dark ? "Use light appearance" : "Use dark appearance"}
         onClick={() => {
           const t = dark ? "light" : "dark";
-          document.documentElement.dataset.theme = t;
           save("appearance", t);
-          setDark(!dark);
+          const apply = () => {
+            document.documentElement.dataset.theme = t;
+            setDark(t === "dark");
+          };
+          if (
+            document.startViewTransition &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            document.startViewTransition(apply);
+          } else {
+            apply();
+          }
         }}
       >
         <i /> <span>{dark ? "Dark" : "Light"}</span>

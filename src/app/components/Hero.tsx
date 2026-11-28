@@ -14,9 +14,8 @@ export default function Hero() {
           Belayneh<span>.</span>
         </h1>
         <p>
-          Software engineer at Snap.
-          <br />
-          Designer and photographer.
+          I build iOS systems at Snap and explore design and photography through
+          ALTERA Studios.
         </p>
         <div className="intro-links">
           <a href="#work">
@@ -32,9 +31,7 @@ export default function Hero() {
           <WavyBackground />
         </div>
         <figcaption>
-          <span>
-            <b>Fig. 01</b> &nbsp; Contour study
-          </span>
+          <span>Contour study</span>
           <MotionControl />
         </figcaption>
       </figure>

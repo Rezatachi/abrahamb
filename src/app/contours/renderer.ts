@@ -69,12 +69,18 @@ export function mountField(canvas: HTMLCanvasElement) {
       attribute float rim;
       uniform vec2 scale, pointer;
       uniform float time, influence, selection;
-      varying float edge;
+      varying float edge, band;
       void main(){
         vec2 p = position.xy;
         float t = position.z;
-        p.y += 0.075 * sin(4.5*t + time) * cos(1.2*p.x + time*0.41);
-        p.x += 0.052 * sin(time*0.74 + t*5.0 + p.y);
+        // Each cross-section turns on its own axis as a wave travels down the sleeve.
+        vec2 spine = vec2(-1.26 + 2.06*t, 0.84*(0.42*sin(t*6.283-0.9) + 0.52*t + 0.17));
+        float roll = 0.24*sin(time + 4.8*t) + 0.10*sin(0.59*time - 6.0*t);
+        float c = cos(roll), s = sin(roll);
+        p = spine + mat2(c,s,-s,c)*(p-spine);
+        p.y += 0.105*sin(5.6*t + time);
+        p.x += 0.065*sin(0.72*time + 4.0*t);
+        band = t;
         p.y += selection * 0.10 * sin(5.0*t + p.x);
         vec2 delta = p - pointer;
         p += delta * exp(-4.0*dot(delta,delta)) * influence * 0.30;
@@ -83,12 +89,16 @@ export function mountField(canvas: HTMLCanvasElement) {
       }`,
     fragmentShader: `
       uniform vec3 ink, paper;
-      uniform float pixelRatio;
-      varying float edge;
+      uniform float pixelRatio, time, influence;
+      varying float edge, band;
       void main(){
         float distanceToRim = (1.0-edge)/max(fwidth(edge),0.00001);
         float stroke = 1.0-smoothstep(0.15, 1.30*pixelRatio, distanceToRim);
-        gl_FragColor = vec4(mix(paper,ink,stroke),1.0);
+        float sweep = pow(0.5 + 0.5*cos(band*7.0-time*0.78), 5.0);
+        float halo = exp(-0.32*distanceToRim/pixelRatio)*sweep;
+        vec3 accent = mix(ink, vec3(0.30,0.63,0.82), sweep*0.63);
+        vec3 base = mix(paper, accent, halo*(0.19+0.10*influence));
+        gl_FragColor = vec4(mix(base,accent,stroke),1.0);
       }`,
   });
   const scene = new THREE.Scene();
@@ -109,23 +119,20 @@ export function mountField(canvas: HTMLCanvasElement) {
   function draw() {
     if (!active()) return;
     renderer.render(scene, camera);
-    canvas.dataset.ready = "";
+    if (!canvas.hasAttribute("data-ready")) canvas.dataset.ready = "";
   }
   function tick(stamp: number) {
     frame = 0;
     if (!moving()) return;
     const dt = Math.min((stamp - last) / 1000, 0.08);
-    if (dt >= 1 / (small ? 24 : 32)) {
-      last = stamp;
-      uniforms.time.value += dt * 0.25;
-      const damping = 1 - Math.exp(-dt * 6);
-      uniforms.selection.value +=
-        (selected - uniforms.selection.value) * damping;
-      uniforms.pointer.value.lerp(target, damping);
-      uniforms.influence.value +=
-        (strength - uniforms.influence.value) * damping;
-      draw();
-    }
+
+    last = stamp;
+    uniforms.time.value += dt * 0.61;
+    const damping = 1 - Math.exp(-dt * 6);
+    uniforms.selection.value += (selected - uniforms.selection.value) * damping;
+    uniforms.pointer.value.lerp(target, damping);
+    uniforms.influence.value += (strength - uniforms.influence.value) * damping;
+    draw();
     frame = requestAnimationFrame(tick);
   }
   function sync() {
