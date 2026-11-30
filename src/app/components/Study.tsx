@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { MotionControl } from "./Navbar";
 export default function Study({ children }: { children: React.ReactNode }) {
   const [wire, setWire] = useState(false);
   return (
@@ -21,10 +20,6 @@ export default function Study({ children }: { children: React.ReactNode }) {
       </figcaption>
       <div className="plot">
         <div className="field">{children}</div>
-      </div>
-      <div className="study-foot">
-        <span>Procedural geometry</span>
-        <MotionControl />
       </div>
     </figure>
   );

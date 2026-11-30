@@ -10,6 +10,7 @@ export const profile = {
     altera: "https://alterastudios.org/",
     huggingFace: "https://huggingface.co/abr10",
   },
+  interests: ["AI hardware", "design systems", "data"],
   bio: [
     "I’m a software engineer, designer, and photographer based in San Francisco. At Snap, I work on the iOS systems behind media delivery, storage, and network diagnostics.",
     "Outside of engineering, I photograph people and places through ALTERA Studios. I’m also exploring how creative tools can give people more control over the images they make.",
@@ -21,6 +22,7 @@ type WorkItem = {
   title: string;
   organization: string;
   date: string;
+  role?: string;
   contribution: string;
   link: { label: string; href: string };
 };
@@ -45,37 +47,41 @@ export const workGroups: WorkGroup[] = [
       {
         id: "snap-ios",
         organization: "Snap",
-        title: "Software Engineer",
+        title: "Shipped storage cleanup to 8.2M iOS users",
+        role: "Software Engineer",
         date: "2025–present",
         contribution:
-          "I build iOS networking, media delivery, storage, and diagnostics systems for Snapchat. A storage cleanup system I shipped to 8.2 million users reduced app storage usage by 26% at the 90th percentile.",
+          "My cleanup system cut Snapchat’s storage footprint by 26% at the 90th percentile. I also build the iOS networking, media delivery, and diagnostics systems behind the app.",
         link: snap,
       },
       {
         id: "snap-client-foundation",
         organization: "Snap",
-        title: "Client Foundation Intern",
+        title: "Built real-time performance metrics",
+        role: "Client Foundation Intern",
         date: "2024",
         contribution:
-          "I contributed to Snapchat’s native iPad app and integrated real-time page metrics so developers could see how their features performed.",
+          "I contributed to Snapchat’s native iPad app and integrated real-time page metrics to help developers track feature performance.",
         link: snap,
       },
       {
         id: "nvidia-optimization",
         organization: "NVIDIA",
-        title: "Cloud Optimization Intern",
+        title: "Cut equipment downtime by 15%",
+        role: "Cloud Optimization Intern",
         date: "2023",
         contribution:
-          "I built tools for more than 2,000 employees to find available machines and manage leases. Average lease time fell by 20% and equipment downtime by 15%.",
+          "I built tools for more than 2,000 employees to find available machines and manage leases. Average lease time fell by 20%.",
         link: nvidia,
       },
       {
         id: "nvidia-infrastructure",
         organization: "NVIDIA",
-        title: "Cloud Infrastructure Intern",
+        title: "Cut web UI pipeline load time by 70%",
+        role: "Cloud Infrastructure Intern",
         date: "2022",
         contribution:
-          "I used Docker and React to automate page generation for a cloud service’s web interface, cutting deployment pipeline load time by 70%.",
+          "I automated page generation for a cloud service’s web interface with Docker and React.",
         link: nvidia,
       },
     ],
@@ -102,7 +108,7 @@ export const workGroups: WorkGroup[] = [
       {
         id: "personal-ai",
         organization: "Personal tools",
-        title: "Personal AI tools",
+        title: "Agents for personal planning",
         date: "Exploring",
         contribution:
           "I’m exploring how an agent might turn scattered notes into a plan, or help someone think through a decision.",
@@ -114,7 +120,7 @@ export const workGroups: WorkGroup[] = [
       {
         id: "creative-playgrounds",
         organization: "Visual systems",
-        title: "Creative model playgrounds",
+        title: "Model controls for artists",
         date: "Exploring",
         contribution:
           "I’m interested in how artists might use image understanding and model controls to translate a mood into a visual direction.",
@@ -126,7 +132,7 @@ export const workGroups: WorkGroup[] = [
       {
         id: "ai-interfaces",
         organization: "Applied AI",
-        title: "Product-facing AI demos",
+        title: "Interfaces for AI demos",
         date: "Exploring",
         contribution:
           "I’m exploring interface choices that make a model’s behavior easier to understand and adjust.",

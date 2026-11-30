@@ -166,8 +166,7 @@ main {
   color: var(--screen-ink);
   border: 1px solid #425960;
 }
-figcaption,
-.study-foot {
+figcaption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -232,14 +231,6 @@ figcaption div {
   inset: 0;
   pointer-events: none;
 }
-.study-foot {
-  border-top: 1px solid #40545c;
-  color: #a8c0c4;
-  font-size: 11px;
-}
-.study-foot button {
-  padding-right: 0;
-}
 .identity {
   display: grid;
   grid-template-columns: 1fr minmax(250px, 35%);
@@ -262,8 +253,7 @@ h1 {
   margin: 0;
 }
 .intro-links,
-.contact-links,
-.work-shortcuts {
+.contact-links {
   display: flex;
   gap: 8px 20px;
   flex-wrap: wrap;
@@ -275,8 +265,7 @@ h1 {
 .text-link,
 .copy-email,
 .detail-permalink,
-.contact-links a,
-.work-shortcuts a {
+.contact-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -298,18 +287,12 @@ h1 {
   flex-wrap: wrap;
   padding-bottom: 24px;
 }
-.work-shortcuts a {
-  gap: 4px;
-}
-.work-shortcuts sup {
-  color: var(--blue);
-}
 .work-group {
   display: grid;
   grid-template-columns: clamp(135px, 14vw, 210px) 1fr;
   margin-top: 38px;
 }
-.work-group h3 {
+.work-group h2 {
   grid-column: 1;
   grid-row: 1 / span 9;
   color: var(--muted);
@@ -323,7 +306,7 @@ h1 {
 }
 .work-row {
   display: grid;
-  grid-template-columns: minmax(86px, 18%) 1fr auto 14px;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
   align-items: center;
   gap: 10px;
   list-style: none;
@@ -336,8 +319,7 @@ h1 {
   font-size: clamp(15px, 1.35vw, 23px);
   letter-spacing: -0.04em;
 }
-.work-date,
-.work-org {
+.work-date {
   font-size: 12px;
   color: var(--muted);
 }
@@ -432,14 +414,14 @@ h1 {
   .work-group {
     display: block;
   }
-  .work-group h3 {
+  .work-group h2 {
     padding: 0 0 12px;
   }
   .identity {
     grid-template-columns: 1fr 1fr;
   }
   .work-row {
-    grid-template-columns: 90px 1fr auto 14px;
+    grid-template-columns: minmax(0, 1fr) auto 14px;
   }
 }
 @media (max-width: 700px) {
@@ -520,26 +502,105 @@ h1 {
   }
   .work-title {
     grid-column: 1/3;
-    grid-row: 2;
-  }
-  .work-date {
-    grid-column: 2;
     grid-row: 1;
+  }
+  .work-meta {
+    grid-column: 1/3;
+    grid-row: 2;
+    flex-direction: row;
+    gap: 12px;
   }
   .row-indicator {
     grid-column: 3;
-    grid-row: 1/3;
+    grid-row: 1;
   }
   .work-group {
     margin-top: 24px;
   }
-  .work-shortcuts {
-    gap: 10px;
-  }
-  .work-shortcuts a {
-    font-size: 11px;
-  }
   .work-detail {
     padding-left: 0;
+  }
+}
+/* The mesh is one tiled layer. Only its transform changes during playback. */
+body {
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -256px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  mask: url("/dot-mesh.svg") 0 0 / 256px 256px repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: mesh-drift 160s linear infinite;
+  }
+  @keyframes mesh-drift {
+    to {
+      transform: translate(256px, 256px);
+    }
+  }
+}
+html[data-paused="true"] body::before,
+html[data-hidden] body::before {
+  animation-play-state: paused;
+}
+.rail {
+  background: color-mix(in srgb, var(--background) 90%, transparent);
+}
+.interests {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+.interests strong {
+  font-weight: 400;
+  color: var(--ink);
+  font-size: 14px;
+}
+.work-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 3px;
+}
+.row-indicator {
+  grid-column: 3;
+}
+.work-detail .work-role {
+  color: var(--blue);
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+.motion-control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+}
+.motion-control span:first-child {
+  width: 13px;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .interests {
+    margin-top: 18px;
+  }
+  .rail-foot {
+    display: flex;
+    gap: 2px;
+  }
+  .motion-control {
+    min-width: 26px;
+    justify-content: center;
+  }
+  .motion-control span + span {
+    display: none;
   }
 }
