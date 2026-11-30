@@ -264,8 +264,10 @@ h1 {
   line-height: 1.65;
   margin: 0;
 }
-.identity p + p {
-  margin-top: 0.9em;
+.identity .hero-statement {
+  font-size: clamp(17px, 1.55vw, 25px);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
 }
 .studio-link {
   text-decoration: underline;

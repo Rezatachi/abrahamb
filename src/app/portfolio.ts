@@ -67,21 +67,21 @@ export const workGroups: WorkGroup[] = [
       {
         id: "nvidia-optimization",
         organization: "NVIDIA",
-        title: "Cut equipment downtime by 15%",
+        title: "Reduced GPU lease congestion",
         role: "Cloud Optimization Intern",
         date: "2023",
         contribution:
-          "I built tools for more than 2,000 employees to find available machines and manage leases. Average lease time fell by 20%.",
+          "I led development of GPU management tools that helped more than 2,000 NVIDIA employees find available machines and manage leases. Average lease time fell by 20% and equipment downtime fell by 15%.",
         link: nvidia,
       },
       {
         id: "nvidia-infrastructure",
         organization: "NVIDIA",
-        title: "Cut web UI pipeline load time by 70%",
+        title: "Shipped a CUDA simulation platform for Tegra engineers",
         role: "Cloud Infrastructure Intern",
         date: "2022",
         contribution:
-          "I automated page generation for a cloud service’s web interface with Docker and React.",
+          "I shipped an internal platform that NVIDIA’s Tegra engineers used to run CUDA simulations. I also automated web UI deployment with Docker and React, cutting pipeline load time by 70%.",
         link: nvidia,
       },
     ],

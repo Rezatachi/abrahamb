@@ -15,16 +15,13 @@ export default function Hero() {
           Belayneh
         </h1>
         <div>
-          <p>
-            At Snap, I build flagship systems for millions of people, from Live
-            Activities to adaptive video playback.
-          </p>
-          <p>
-            I run{" "}
+          <p className="hero-statement">
+            I build flagship systems for millions at Snap.
+            <br />I lead{" "}
             <a className="studio-link" href={profile.links.altera}>
               ALTERA Studios
             </a>
-            , a design firm where I direct visual work for artists and brands.
+            .
           </p>
           <div className="intro-links">
             <Link href="/work">Open work index ↗</Link>
