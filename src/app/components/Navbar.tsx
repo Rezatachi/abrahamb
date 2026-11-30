@@ -17,15 +17,9 @@ function MotionControl() {
     const sync = () => setReduced(q.matches);
     sync();
     setPaused(document.documentElement.dataset.paused === "true");
-    const visibility = () => {
-      document.documentElement.toggleAttribute("data-hidden", document.hidden);
-    };
-    visibility();
-    document.addEventListener("visibilitychange", visibility);
     q.addEventListener("change", sync);
     return () => {
       q.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
   return (

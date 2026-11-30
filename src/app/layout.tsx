@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import DotMesh from "./components/DotMesh";
 import Navbar from "./components/Navbar";
 
 const description =
@@ -33,6 +34,7 @@ export default function Layout({
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <DotMesh />
         <Navbar />
         <main id="main" tabIndex={-1}>
           {children}

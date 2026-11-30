@@ -521,32 +521,31 @@ h1 {
     padding-left: 0;
   }
 }
-/* The mesh is one tiled layer. Only its transform changes during playback. */
+/* The static tile covers first paint and browsers without canvas. */
 body {
   isolation: isolate;
 }
 body::before {
   content: "";
   position: fixed;
-  inset: -256px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   background-color: color-mix(in srgb, var(--ink) 25%, transparent);
   mask: url("/dot-mesh.svg") 0 0 / 256px 256px repeat;
 }
-@media (prefers-reduced-motion: no-preference) {
-  body::before {
-    animation: mesh-drift 160s linear infinite;
-  }
-  @keyframes mesh-drift {
-    to {
-      transform: translate(256px, 256px);
-    }
-  }
+body:has(.dot-mesh[data-ready])::before {
+  display: none;
 }
-html[data-paused="true"] body::before,
-html[data-hidden] body::before {
-  animation-play-state: paused;
+.dot-mesh {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--ink);
+  opacity: 0.25;
 }
 .rail {
   background: color-mix(in srgb, var(--background) 90%, transparent);
