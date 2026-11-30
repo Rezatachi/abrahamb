@@ -1,6 +1,7 @@
 import Link from "next/link";
 import WavyBackground from "../WavyBackground";
 import Study from "./Study";
+import { profile } from "../portfolio";
 export default function Hero() {
   return (
     <section id="home">
@@ -15,8 +16,15 @@ export default function Hero() {
         </h1>
         <div>
           <p>
-            I build iOS systems at Snap and explore design and photography
-            through ALTERA Studios.
+            At Snap, I build flagship systems for millions of people, from Live
+            Activities to adaptive video playback.
+          </p>
+          <p>
+            I run{" "}
+            <a className="studio-link" href={profile.links.altera}>
+              ALTERA Studios
+            </a>
+            , a design firm where I direct visual work for artists and brands.
           </p>
           <div className="intro-links">
             <Link href="/work">Open work index ↗</Link>
