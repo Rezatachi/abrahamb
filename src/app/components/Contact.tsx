@@ -21,12 +21,13 @@ export default function Contact() {
       </header>
       <div className="contact-body">
         <ul className="email-list" aria-label="Email addresses">
-          {profile.emails.map((email) => (
-            <li key={email}>
-              <a className="email-link" href={"mailto:" + email}>
-                {email}
+          {profile.emails.map(({ label, address }) => (
+            <li key={address}>
+              <span className="email-label">{label}</span>
+              <a className="email-link" href={"mailto:" + address} aria-label={label + ": " + address}>
+                {address}
               </a>
-              <CopyEmail email={email} />
+              <CopyEmail email={address} />
             </li>
           ))}
         </ul>

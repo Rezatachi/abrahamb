@@ -3,9 +3,9 @@ export const profile = {
   role: "Software engineer, designer, and photographer",
   city: "San Francisco",
   emails: [
-    "abraham@alumni.caltech.edu",
-    "abrahambelaynehfilms@gmail.com",
-    "altera.worldwide@gmail.com",
+    { label: "Work", address: "abraham@alumni.caltech.edu" },
+    { label: "Creator / personal", address: "abrahambelaynehfilms@gmail.com" },
+    { label: "Studio inquiries", address: "altera.worldwide@gmail.com" },
   ],
   resume: "/resume.pdf",
   links: {
