@@ -2,8 +2,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  color: #33474c;
-  --field-paper: var(--background, #f7f5ee);
+  color: #badce5;
+  --field-paper: #17252e;
 }
 .field svg,
 .field canvas {
@@ -30,4 +30,8 @@
 }
 .field canvas:not([data-ready]) {
   visibility: hidden;
+}
+
+:global(figure[data-wire="true"]) .field svg path {
+  fill: none;
 }

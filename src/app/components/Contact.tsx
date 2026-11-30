@@ -16,7 +16,7 @@ export default function Contact() {
       aria-labelledby="contact-title"
     >
       <header className="section-heading">
-        <h2 id="contact-title">Contact</h2>
+        <h1 id="contact-title">Contact</h1>
       </header>
       <div className="contact-body">
         <a className="email-link" href={"mailto:" + profile.email}>

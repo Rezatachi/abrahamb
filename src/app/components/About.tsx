@@ -8,7 +8,7 @@ export default function About() {
       aria-labelledby="about"
     >
       <header className="section-heading">
-        <h2 id="about">Info</h2>
+        <h1 id="about">Info</h1>
       </header>
       <div className="info-body">
         {profile.bio.map((paragraph) => (

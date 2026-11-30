@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { workGroups } from "../portfolio";
 const sections = ["Home", "Work", "Info", "Contact"];
 function save(key: string, value: string) {
   try {
@@ -36,7 +39,24 @@ export function MotionControl() {
   );
 }
 export default function Navbar() {
-  const [active, setActive] = useState("home");
+  const pathname = usePathname();
+  const router = useRouter();
+  useEffect(() => {
+    const legacy = () => {
+      if (pathname !== "/") return;
+      const id = location.hash.slice(1);
+      if (["info", "about", "contact"].includes(id))
+        router.replace(id === "contact" ? "/contact" : "/info");
+      else if (
+        id === "work" ||
+        workGroups.some((g) => g.id === id || g.items.some((i) => i.id === id))
+      )
+        router.replace("/work" + location.hash);
+    };
+    legacy();
+    window.addEventListener("hashchange", legacy);
+    return () => window.removeEventListener("hashchange", legacy);
+  }, [pathname, router]);
   const [dark, setDark] = useState(false);
   useEffect(() => {
     const media = matchMedia("(prefers-color-scheme: dark)");
@@ -46,67 +66,69 @@ export default function Navbar() {
           ? document.documentElement.dataset.theme === "dark"
           : media.matches,
       );
-    const scroll = () => {
-      let id = "home";
-      for (const name of sections) {
-        const el = document.getElementById(name.toLowerCase());
-        if (el && el.getBoundingClientRect().top <= innerHeight * 0.4)
-          id = el.id;
-      }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
-        id = "contact";
-      setActive(id);
-    };
     sync();
-    scroll();
     media.addEventListener("change", sync);
-    window.addEventListener("scroll", scroll, { passive: true });
+
     return () => {
       media.removeEventListener("change", sync);
-      window.removeEventListener("scroll", scroll);
     };
   }, []);
   return (
-    <header>
-      <a className="brand" href="#home" aria-label="Abraham Belayneh, home">
-        <strong>
-          ab<span>.</span>
-        </strong>
+    <header className="rail">
+      <Link href="/" className="brand" aria-label="Abraham Belayneh, home">
+        <svg
+          width="48"
+          height="40"
+          viewBox="0 0 48 40"
+          aria-hidden="true"
+          fill="currentColor"
+        >
+          <path
+            fillRule="evenodd"
+            d="M2 34V16L13 5h7v29h-5v-9H7v9zm5-14h8V11l-8 8zm18-15h12l7 6v7l-4 3 5 4v4l-6 5H25zm5 5v9h6l3-3v-3l-4-3zm0 14v5h7l3-2-4-3z"
+          />
+        </svg>
         <span>Abraham Belayneh</span>
-      </a>
+      </Link>
       <nav aria-label="Primary">
-        {sections.map((n) => (
-          <a
-            key={n}
-            href={"#" + n.toLowerCase()}
-            aria-current={active === n.toLowerCase() ? "location" : undefined}
-          >
-            {n}
-          </a>
-        ))}
+        {sections.map((n) => {
+          const href = n === "Home" ? "/" : "/" + n.toLowerCase();
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+            >
+              {n}
+            </Link>
+          );
+        })}
       </nav>
-      <button
-        className="appearance"
-        aria-label={dark ? "Use light appearance" : "Use dark appearance"}
-        onClick={() => {
-          const t = dark ? "light" : "dark";
-          save("appearance", t);
-          const apply = () => {
-            document.documentElement.dataset.theme = t;
-            setDark(t === "dark");
-          };
-          if (
-            document.startViewTransition &&
-            !matchMedia("(prefers-reduced-motion: reduce)").matches
-          ) {
-            document.startViewTransition(apply);
-          } else {
-            apply();
-          }
-        }}
-      >
-        <i /> <span>{dark ? "Dark" : "Light"}</span>
-      </button>
+      <div className="rail-foot">
+        <span>San Francisco</span>
+        <button
+          className="appearance"
+          aria-label={dark ? "Use light appearance" : "Use dark appearance"}
+          onClick={() => {
+            const t = dark ? "light" : "dark";
+            save("appearance", t);
+            const apply = () => {
+              document.documentElement.dataset.theme = t;
+              setDark(t === "dark");
+            };
+            if (
+              document.startViewTransition &&
+              !matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) {
+              document.startViewTransition(apply);
+            } else {
+              apply();
+            }
+          }}
+        >
+          <i /> <span>{dark ? "Dark" : "Light"}</span>
+        </button>
+      </div>
     </header>
   );
 }

@@ -1,3 +1,4 @@
+import WorkFragment from "./WorkFragment";
 import { workGroups } from "../portfolio";
 
 export default function Projects() {
@@ -7,8 +8,9 @@ export default function Projects() {
       id="work"
       aria-labelledby="work-title"
     >
+      <WorkFragment />
       <header className="section-heading">
-        <h2 id="work-title">Work index</h2>
+        <h1 id="work-title">Work index</h1>
         <div
           className="work-shortcuts"
           role="group"

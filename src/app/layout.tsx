@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "./components/Navbar";
 
 const description =
   "Abraham Belayneh is a software engineer, designer and photographer based in San Francisco.";
@@ -28,7 +29,15 @@ export default function Layout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: initialize }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+      </body>
     </html>
   );
 }

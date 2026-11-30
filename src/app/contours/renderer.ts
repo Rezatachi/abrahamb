@@ -59,6 +59,7 @@ export function mountField(canvas: HTMLCanvasElement) {
     influence: { value: 0 },
     ink: { value: new THREE.Color() },
     paper: { value: new THREE.Color() },
+    wire: { value: 0 },
     pixelRatio: { value: renderer.getPixelRatio() },
     selection: { value: 0 },
   };
@@ -89,11 +90,12 @@ export function mountField(canvas: HTMLCanvasElement) {
       }`,
     fragmentShader: `
       uniform vec3 ink, paper;
-      uniform float pixelRatio, time, influence;
+      uniform float pixelRatio, time, influence, wire;
       varying float edge, band;
       void main(){
         float distanceToRim = (1.0-edge)/max(fwidth(edge),0.00001);
         float stroke = 1.0-smoothstep(0.15, 1.30*pixelRatio, distanceToRim);
+        if(wire > 0.5 && distanceToRim > 1.05*pixelRatio) discard;
         float sweep = pow(0.5 + 0.5*cos(band*7.0-time*0.78), 5.0);
         float halo = exp(-0.32*distanceToRim/pixelRatio)*sweep;
         vec3 accent = mix(ink, vec3(0.30,0.63,0.82), sweep*0.63);
@@ -137,6 +139,8 @@ export function mountField(canvas: HTMLCanvasElement) {
   }
   function sync() {
     cancelAnimationFrame(frame);
+    uniforms.wire.value =
+      canvas.closest("figure")?.dataset.wire === "true" ? 1 : 0;
     const sample = host.querySelector("svg")!;
     const css = getComputedStyle(sample);
     uniforms.ink.value.set(css.stroke).convertLinearToSRGB();
@@ -193,6 +197,12 @@ export function mountField(canvas: HTMLCanvasElement) {
     attributes: true,
     attributeFilter: ["data-theme", "data-paused"],
   });
+  const study = canvas.closest("figure");
+  if (study)
+    mutations.observe(study, {
+      attributes: true,
+      attributeFilter: ["data-wire"],
+    });
   const theme = matchMedia("(prefers-color-scheme: dark)");
   theme.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
