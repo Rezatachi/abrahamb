@@ -100,10 +100,10 @@ export const workGroups: WorkGroup[] = [
       {
         id: "altera-studios",
         organization: "ALTERA Studios",
-        title: "Photography & visual media",
+        title: "Visual media for startups and brands",
         date: "Independent",
         contribution:
-          "I make photographs and visual media for artists, brands, and the communities around them, with an emphasis on mood and composition.",
+          "I lead ALTERA Studios and direct its visual work, from design to photography.",
         link: { label: "Visit ALTERA Studios", href: profile.links.altera },
       },
     ],
