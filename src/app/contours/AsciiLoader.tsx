@@ -3,19 +3,14 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-const phi = (1 + Math.sqrt(5)) / 2;
-const vertices: number[][] = [];
-for (const a of [-1, 1])
-  for (const b of [-phi, phi]) {
-    vertices.push([0, a, b], [a, b, 0], [b, 0, a]);
-  }
-// Icosahedron neighbors lie exactly two units apart.
-const edges = vertices.flatMap((v, i) =>
-  vertices.flatMap((w, j) =>
-    j > i && Math.abs(Math.hypot(...v.map((n, k) => n - w[k])) - 2) < 0.001
-      ? [[i, j]]
-      : [],
-  ),
+// Each bit selects one of the two coordinates on a hypercube axis.
+const vertices = Array.from({ length: 16 }, (_, index) =>
+  [0, 1, 2, 3].map((axis) => (index & (1 << axis) ? 1 : -1)),
+);
+const edges = vertices.flatMap((_, index) =>
+  [1, 2, 4, 8]
+    .filter((bit) => !(index & bit))
+    .map((bit) => [index, index ^ bit]),
 );
 
 function projection(angle: number) {
@@ -30,20 +25,29 @@ function projection(angle: number) {
   const tilt = 0.45,
     ct = Math.cos(tilt),
     st = Math.sin(tilt);
-  const points = vertices.map(([x, y, z]) => {
+  const fourthAngle = 0.45 * Math.sin(angle - 0.36);
+  const cw = Math.cos(fourthAngle),
+    sw = Math.sin(fourthAngle);
+  const points = vertices.map(([initialX, y, z, initialW]) => {
+    const x = initialX * cw - initialW * sw;
+    const w = initialX * sw + initialW * cw;
+    const perspective4D = 3.2 / (3.2 - w);
     const horizontal = x * c + z * s,
       depth = z * c - x * s;
     const vertical = y * ct - depth * st,
       front = y * st + depth * ct;
-    const scale = 5 / (5 - front * 0.5);
-    return [38 + horizontal * 15 * scale, 16 + vertical * 7 * scale, front];
+    const scale = (perspective4D * 8) / (8 - front * perspective4D * 0.3);
+    return [38 + horizontal * 12 * scale, 16 + vertical * 6 * scale, front];
   });
   for (const [i, j] of edges) {
     const a = points[i],
       b = points[j];
     const dx = b[0] - a[0],
       dy = b[1] - a[1];
-    const steps = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) * 1.5);
+    const steps = Math.max(
+      1,
+      Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) * 1.5),
+    );
     for (let step = 0; step <= steps; step++) {
       const t = step / steps,
         x = Math.round(a[0] + t * dx),

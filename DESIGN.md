@@ -8,4 +8,4 @@ The home screen opens directly onto the live geometry. Surface and Wire expose t
 
 Keep system theme and reduced-motion preferences, native scrolling, keyboard focus and static graphics available at every viewport size.
 
-On first entry to Home, a rotating ASCII polyhedron introduces the contour renderer. Depth changes the edge characters so the back of the shape remains visible through the front. The loader yields when the renderer settles, on user input, or at its fallback deadline. Reduced motion goes straight to the static plate.
+On first entry to Home, a rotating ASCII tesseract introduces the contour renderer. Depth changes the edge characters so the back of the shape remains visible through the front. Each character has a faint cyan glow. The intro holds for 3.2 seconds on ordinary loads and yields immediately to input; a five-second deadline covers slow graphics startup. Reduced motion goes straight to the static plate.

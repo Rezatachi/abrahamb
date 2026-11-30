@@ -15,6 +15,7 @@ export default function ContourCanvas() {
       pending = false;
     let cleanup: (() => void) | undefined;
     let deadline: number | undefined, fade: number | undefined;
+    const opened = performance.now();
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     function dismiss() {
       showing = false;
@@ -39,7 +40,13 @@ export default function ContourCanvas() {
         /* The server-rendered contour remains available. */
       } finally {
         pending = false;
-        finish();
+        if (showing && !disposed) {
+          clearTimeout(deadline);
+          deadline = window.setTimeout(
+            finish,
+            Math.max(0, 3200 - (performance.now() - opened)),
+          );
+        }
       }
     }
     function sync() {
@@ -52,7 +59,7 @@ export default function ContourCanvas() {
     if (!introSeen && !motion.matches && !document.hidden && !location.hash) {
       showing = true;
       setIntro("loading");
-      deadline = window.setTimeout(finish, 2200);
+      deadline = window.setTimeout(finish, 5000);
     }
     introSeen = true;
     sync();

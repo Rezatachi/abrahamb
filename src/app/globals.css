@@ -599,6 +599,9 @@ body:has(.dot-mesh[data-ready])::before {
   white-space: pre;
   margin: 0;
   color: #b2e2e8;
+  text-shadow:
+    0 0 2px #b2e2e850,
+    0 0 6px #77c9d63b;
 }
 .ascii-loader span {
   font-size: 12px;
