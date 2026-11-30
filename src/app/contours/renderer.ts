@@ -116,8 +116,6 @@ export function mountField(canvas: HTMLCanvasElement) {
     frame = 0,
     last = 0;
   const active = () => !document.hidden && visible && !lost;
-  const moving = () =>
-    active() && document.documentElement.dataset.paused !== "true";
   function draw() {
     if (!active()) return;
     renderer.render(scene, camera);
@@ -125,7 +123,7 @@ export function mountField(canvas: HTMLCanvasElement) {
   }
   function tick(stamp: number) {
     frame = 0;
-    if (!moving()) return;
+    if (!active()) return;
     const dt = Math.min((stamp - last) / 1000, 0.08);
 
     last = stamp;
@@ -147,7 +145,7 @@ export function mountField(canvas: HTMLCanvasElement) {
     uniforms.paper.value.set(css.fill).convertLinearToSRGB();
     draw();
     last = performance.now();
-    if (moving()) frame = requestAnimationFrame(tick);
+    if (active()) frame = requestAnimationFrame(tick);
   }
   function resize() {
     const { width, height } = host.getBoundingClientRect();
@@ -158,7 +156,7 @@ export function mountField(canvas: HTMLCanvasElement) {
     sync();
   }
   function move(e: PointerEvent) {
-    if (!moving() || e.pointerType === "touch") return;
+    if (!active() || e.pointerType === "touch") return;
     const r = host.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width,
       y = (e.clientY - r.top) / r.height;
@@ -195,7 +193,7 @@ export function mountField(canvas: HTMLCanvasElement) {
   const mutations = new MutationObserver(sync);
   mutations.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-theme", "data-paused"],
+    attributeFilter: ["data-theme"],
   });
   const study = canvas.closest("figure");
   if (study)

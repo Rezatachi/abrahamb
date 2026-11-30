@@ -162,81 +162,27 @@ main {
 }
 .instrument {
   margin: 0;
-  background: var(--screen);
-  color: var(--screen-ink);
-  border: 1px solid #425960;
-}
-figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 clamp(12px, 1.6vw, 24px);
-  font-size: 12px;
-  gap: 12px;
-}
-figcaption {
-  height: 52px;
-  border-bottom: 1px solid #40545c;
-}
-figcaption > span {
-  letter-spacing: 0.02em;
-}
-figcaption div {
-  display: flex;
-  gap: 2px;
-}
-.instrument button {
-  min-height: 40px;
-  padding-inline: 10px;
-  color: #a2bbbf;
-}
-.instrument button:hover,
-.instrument button:focus-visible {
-  color: white;
-}
-.instrument button[aria-pressed="true"] {
-  color: white;
-  text-decoration: underline;
-  text-decoration-color: #98dae4;
-  text-underline-offset: 6px;
-}
-.instrument :focus-visible {
-  outline-color: #b7edf1;
-  outline-offset: 0;
+  position: relative;
 }
 .plot {
-  height: clamp(300px, 48svh, 680px);
   position: relative;
-  background-image: radial-gradient(#38515a 0.5px, transparent 0.55px);
-  background-size: 22px 22px;
-  background-position: center;
+  height: clamp(300px, 55svh, 740px);
 }
-.plot:has(.plot-mesh[data-ready]) {
-  background-image: none;
+.render-modes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
 }
-.plot-mesh {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  color: #88aebc;
-  opacity: 0.48;
+.render-modes button {
+  min-height: 44px;
+  padding: 0 10px;
 }
-.plot::before,
-.plot::after {
-  content: "+";
-  position: absolute;
-  color: #7d969c;
-  font: 16px monospace;
-}
-.plot::before {
-  top: 10px;
-  left: 12px;
-}
-.plot::after {
-  bottom: 10px;
-  right: 12px;
+.render-modes button[aria-pressed="true"] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 .field {
   position: absolute;
@@ -622,16 +568,6 @@ body:has(.dot-mesh[data-ready])::before {
   font-size: 12px;
   margin: 0 0 6px;
 }
-.motion-control {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 36px;
-}
-.motion-control span:first-child {
-  width: 13px;
-  text-align: center;
-}
 @media (max-width: 700px) {
   .interests {
     margin-top: 18px;
@@ -640,11 +576,39 @@ body:has(.dot-mesh[data-ready])::before {
     display: flex;
     gap: 2px;
   }
-  .motion-control {
-    min-width: 26px;
-    justify-content: center;
-  }
-  .motion-control span + span {
+}
+.ascii-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  background: #17252e;
+  color: #c4e1e6;
+  transition: opacity 420ms ease-out;
+}
+.ascii-loader pre {
+  font:
+    clamp(6px, 1.8vw, 12px)/1 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre;
+  margin: 0;
+  color: #b2e2e8;
+}
+.ascii-loader span {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.ascii-loader[data-leaving="true"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ascii-loader {
     display: none;
   }
 }

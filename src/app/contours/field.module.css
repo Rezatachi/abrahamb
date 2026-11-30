@@ -2,8 +2,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  color: #badce5;
-  --field-paper: #17252e;
+  color: var(--blue);
+  --field-paper: var(--background);
 }
 .field svg,
 .field canvas {

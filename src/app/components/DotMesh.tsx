@@ -19,11 +19,7 @@ function dot() {
   return { x: axis(), y: axis() };
 }
 
-export default function DotMesh({
-  insidePlot = false,
-}: {
-  insidePlot?: boolean;
-}) {
+export default function DotMesh() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -72,8 +68,7 @@ export default function DotMesh({
 
     function sync() {
       cancelAnimationFrame(frame);
-      if (document.hidden || reduced.matches || root.dataset.paused === "true")
-        return;
+      if (document.hidden || reduced.matches) return;
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -101,11 +96,6 @@ export default function DotMesh({
     sync();
     const bounds = new ResizeObserver(resize);
     bounds.observe(canvas);
-    const preferences = new MutationObserver(sync);
-    preferences.observe(root, {
-      attributes: true,
-      attributeFilter: ["data-paused"],
-    });
     const theme = matchMedia("(prefers-color-scheme: dark)");
     const recolor = () => {
       ctx.fillStyle = getComputedStyle(canvas).color;
@@ -124,17 +114,10 @@ export default function DotMesh({
       bounds.disconnect();
       appearance.disconnect();
       theme.removeEventListener("change", recolor);
-      preferences.disconnect();
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       delete canvas.dataset.ready;
     };
   }, []);
-  return (
-    <canvas
-      className={insidePlot ? "plot-mesh" : "dot-mesh"}
-      ref={ref}
-      aria-hidden="true"
-    />
-  );
+  return <canvas className="dot-mesh" ref={ref} aria-hidden="true" />;
 }

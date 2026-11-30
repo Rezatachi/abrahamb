@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     images: ["/portfolio-preview.png"],
   },
 };
-const initialize = `try{const t=localStorage.getItem('appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='paused')document.documentElement.dataset.paused='true'}catch{}`;
+const initialize = `try{const t=localStorage.getItem('appearance');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}`;
 export default function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

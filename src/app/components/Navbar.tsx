@@ -9,40 +9,6 @@ function save(key: string, value: string) {
     localStorage.setItem(key, value);
   } catch {}
 }
-function MotionControl() {
-  const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(q.matches);
-    sync();
-    setPaused(document.documentElement.dataset.paused === "true");
-    q.addEventListener("change", sync);
-    return () => {
-      q.removeEventListener("change", sync);
-    };
-  }, []);
-  return (
-    <button
-      className="motion-control"
-      aria-label={
-        reduced ? "Motion reduced" : paused ? "Play motion" : "Pause motion"
-      }
-      disabled={reduced}
-      onClick={() => {
-        const p = !paused;
-        setPaused(p);
-        document.documentElement.dataset.paused = String(p);
-        save("motion", p ? "paused" : "running");
-      }}
-    >
-      <span aria-hidden="true">{paused || reduced ? "▷" : "Ⅱ"}</span>
-      <span>
-        {reduced ? "Motion reduced" : paused ? "Play motion" : "Pause motion"}
-      </span>
-    </button>
-  );
-}
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -111,7 +77,6 @@ export default function Navbar() {
       </nav>
       <div className="rail-foot">
         <span>San Francisco</span>
-        <MotionControl />
         <button
           className="appearance"
           aria-label={dark ? "Use light appearance" : "Use dark appearance"}
