@@ -103,7 +103,7 @@ export const workGroups: WorkGroup[] = [
         title: "Visual media for startups and brands",
         date: "Independent",
         contribution:
-          "I lead ALTERA Studios and direct its visual work, from design to photography.",
+          "I grew ALTERA Studios to $50,000 in revenue. I lead the studio’s design and photography work for startups and brands.",
         link: { label: "Visit ALTERA Studios", href: profile.links.altera },
       },
     ],
