@@ -2,6 +2,7 @@ import CopyEmail from "./CopyEmail";
 import { profile } from "../portfolio";
 
 const socials = [
+  ["X (@abrahamdevs)", profile.links.x],
   ["GitHub", profile.links.github],
   ["LinkedIn", profile.links.linkedin],
   ["Hugging Face", profile.links.huggingFace],
@@ -19,10 +20,16 @@ export default function Contact() {
         <h1 id="contact-title">Contact</h1>
       </header>
       <div className="contact-body">
-        <a className="email-link" href={"mailto:" + profile.email}>
-          {profile.email}
-        </a>
-        <CopyEmail email={profile.email} />
+        <ul className="email-list" aria-label="Email addresses">
+          {profile.emails.map((email) => (
+            <li key={email}>
+              <a className="email-link" href={"mailto:" + email}>
+                {email}
+              </a>
+              <CopyEmail email={email} />
+            </li>
+          ))}
+        </ul>
         <div className="contact-links">
           {socials.map(([label, href]) => (
             <a className="text-link" href={href} key={label}>

@@ -2,9 +2,14 @@ export const profile = {
   name: "Abraham Belayneh",
   role: "Software engineer, designer, and photographer",
   city: "San Francisco",
-  email: "abraham@alumni.caltech.edu",
+  emails: [
+    "abraham@alumni.caltech.edu",
+    "abrahambelaynehfilms@gmail.com",
+    "altera.worldwide@gmail.com",
+  ],
   resume: "/resume.pdf",
   links: {
+    x: "https://x.com/abrahamdevs",
     github: "https://github.com/Rezatachi",
     linkedin: "https://linkedin.com/in/abraham-belayneh",
     altera: "https://alterastudios.org/",

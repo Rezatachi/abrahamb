@@ -16,7 +16,12 @@ export default function CopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button className="copy-email" type="button" onClick={copyEmail}>
+      <button
+        aria-label={"Copy email address " + email}
+        className="copy-email"
+        type="button"
+        onClick={copyEmail}
+      >
         Copy email
       </button>
       <p className="copy-status" role="status">
