@@ -12,7 +12,8 @@ export const profile = {
   },
   interests: ["AI hardware", "design systems", "data"],
   bio: [
-    "I moved to San Francisco to be closer to the people building the technology I care about. I build systems at Snap and lead ALTERA Studios, where I work across design and photography.",
+    "I spent five years in Los Angeles learning my craft as an engineer and finding my voice as an artist. Design and photography helped me figure out who I was and what I wanted to make. During those years, I grew my design firm, ALTERA Studios, to $50,000 in revenue and graduated from Caltech.",
+    "I then moved to San Francisco to be closer to the people building the technology I care about. Today I build flagship systems at Snap and lead ALTERA Studios.",
     "I’m an avid builder. These days I’m drawn to AI hardware, design systems, and data. Away from the screen, I love jazz.",
     "Intellect is for the many!",
   ],
