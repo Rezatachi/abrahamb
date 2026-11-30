@@ -52,6 +52,16 @@ export const workGroups: WorkGroup[] = [
     label: "Experience",
     items: [
       {
+        id: "snap-latency-aware-ranker",
+        organization: "Snap",
+        title: "Led Snapchat’s latency-aware feed ranker",
+        role: "Software Engineer II (L4)",
+        date: "2025–present",
+        contribution:
+          "I led the rollout of a latency-aware ranker for Snapchat’s short-video feed to about 440 million users outside the US. On Android, it added about 37,000 daily active users. On iOS, it cut crashes by 1.4% across about 196 million users.",
+        link: snap,
+      },
+      {
         id: "snap-ios",
         organization: "Snap",
         title: "Shipped Live Activities infrastructure on iOS",
