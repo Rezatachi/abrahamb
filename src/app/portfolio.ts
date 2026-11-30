@@ -12,8 +12,9 @@ export const profile = {
   },
   interests: ["AI hardware", "design systems", "data"],
   bio: [
-    "I’m a software engineer, designer, and photographer based in San Francisco. At Snap, I build iOS infrastructure serving 800M Snapchatters. My work spans Live Activities, dynamic video playback quality, and storage.",
-    "Outside of engineering, I photograph people and places through ALTERA Studios. I’m also exploring how creative tools can give people more control over the images they make.",
+    "I moved to San Francisco to be closer to the people building the technology I care about. I build systems at Snap and lead ALTERA Studios, where I work across design and photography.",
+    "I’m an avid builder. These days I’m drawn to AI hardware, design systems, and data. Away from the screen, I love jazz.",
+    "Intellect is for the many!",
   ],
 } as const;
 

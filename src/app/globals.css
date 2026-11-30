@@ -265,7 +265,7 @@ h1 {
   margin: 0;
 }
 .identity .hero-statement {
-  font-size: clamp(17px, 1.55vw, 25px);
+  font-size: clamp(16px, 1.35vw, 21px);
   line-height: 1.35;
   letter-spacing: -0.035em;
 }
@@ -370,9 +370,9 @@ h1 {
   max-width: 68ch;
 }
 .info-body p {
-  font-size: clamp(17px, 1.65vw, 28px);
-  margin-bottom: 22px;
-  letter-spacing: -0.035em;
+  font-size: clamp(16px, 1.2vw, 18px);
+  margin-bottom: 1.2em;
+  letter-spacing: -0.015em;
 }
 .email-link {
   display: block;
