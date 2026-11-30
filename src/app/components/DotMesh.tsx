@@ -3,11 +3,10 @@
 import { useEffect, useRef } from "react";
 
 const spacing = 22;
-const radius = 1.35;
 const travel = 8;
 
 // Independent phase and speed on each axis keep paths smooth and varied.
-// Even at the travel limit, neighboring dots have 22 - 16 - 2.7 = 3.3px clearance.
+// Each center stays within 8 CSS pixels of its grid position.
 function axis() {
   return {
     phase: Math.random() * 2 * Math.PI,
@@ -33,6 +32,8 @@ export default function DotMesh({
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
     const rows: ReturnType<typeof dot>[][] = [];
+    let ratio = 1,
+      dotPixels = 1;
     let width = 0,
       height = 0,
       frame = 0,
@@ -40,8 +41,7 @@ export default function DotMesh({
 
     function draw(dt: number) {
       if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
-      ctx.beginPath();
+      ctx.clearRect(0, 0, Math.ceil(width * ratio), Math.ceil(height * ratio));
       rows.forEach((row, y) =>
         row.forEach((point, x) => {
           point.x.phase += point.x.speed * dt;
@@ -50,11 +50,15 @@ export default function DotMesh({
             (x + 0.5) * spacing + Math.sin(point.x.phase) * point.x.amplitude;
           const cy =
             (y + 0.5) * spacing + Math.sin(point.y.phase) * point.y.amplitude;
-          ctx.moveTo(cx + radius, cy);
-          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          // Snap the footprint to backing pixels so motion never softens an edge.
+          ctx.fillRect(
+            Math.round(cx * ratio - dotPixels / 2),
+            Math.round(cy * ratio - dotPixels / 2),
+            dotPixels,
+            dotPixels,
+          );
         }),
       );
-      ctx.fill();
     }
 
     function tick(now: number) {
@@ -78,10 +82,10 @@ export default function DotMesh({
       if (!canvas || !ctx) return;
       width = canvas.clientWidth;
       height = canvas.clientHeight;
-      const ratio = Math.min(devicePixelRatio, 1.5);
+      ratio = Math.min(devicePixelRatio, 3);
+      dotPixels = Math.max(1, Math.round(ratio));
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.fillStyle = getComputedStyle(canvas).color;
       rows.length = Math.ceil(height / spacing);
       for (let y = 0; y < rows.length; y++) {
