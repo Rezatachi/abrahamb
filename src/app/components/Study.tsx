@@ -1,4 +1,5 @@
 "use client";
+import DotMesh from "./DotMesh";
 import { useState } from "react";
 export default function Study({ children }: { children: React.ReactNode }) {
   const [wire, setWire] = useState(false);
@@ -19,6 +20,7 @@ export default function Study({ children }: { children: React.ReactNode }) {
         </div>
       </figcaption>
       <div className="plot">
+        <DotMesh insidePlot />
         <div className="field">{children}</div>
       </div>
     </figure>

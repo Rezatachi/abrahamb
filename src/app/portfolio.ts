@@ -12,7 +12,7 @@ export const profile = {
   },
   interests: ["AI hardware", "design systems", "data"],
   bio: [
-    "I’m a software engineer, designer, and photographer based in San Francisco. At Snap, I work on the iOS systems behind media delivery, storage, and network diagnostics.",
+    "I’m a software engineer, designer, and photographer based in San Francisco. At Snap, I build iOS infrastructure serving 800M Snapchatters. My work spans Live Activities, dynamic video playback quality, and storage.",
     "Outside of engineering, I photograph people and places through ALTERA Studios. I’m also exploring how creative tools can give people more control over the images they make.",
   ],
 } as const;
@@ -47,11 +47,11 @@ export const workGroups: WorkGroup[] = [
       {
         id: "snap-ios",
         organization: "Snap",
-        title: "Shipped storage cleanup to 8.2M iOS users",
-        role: "Software Engineer",
+        title: "Shipped Live Activities infrastructure on iOS",
+        role: "Software Engineer II (L4)",
         date: "2025–present",
         contribution:
-          "My cleanup system cut Snapchat’s storage footprint by 26% at the 90th percentile. I also build the iOS networking, media delivery, and diagnostics systems behind the app.",
+          "I build infrastructure serving 800M Snapchatters. I shipped Live Activities on iOS and improved dynamic video playback quality across changing network conditions. I also shipped storage cleanup to 8.2M iOS users, cutting Snapchat’s storage footprint by 26% at the 90th percentile.",
         link: snap,
       },
       {

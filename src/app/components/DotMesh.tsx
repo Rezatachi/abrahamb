@@ -2,33 +2,29 @@
 
 import { useEffect, useRef } from "react";
 
-const spacing = 16;
-const radius = 1;
-const travel = 5;
+const spacing = 22;
+const radius = 1.35;
+const travel = 8;
 
-// Every center stays inside its own 10px square. Adjacent 2px dots
-// keep at least 16 - 2 * 5 - 2 * 1 = 4 CSS pixels of clear space.
-function offset() {
-  return (Math.random() * 2 - 1) * travel;
-}
-
-function duration() {
-  return 2.8 + Math.random() * 4;
-}
-
-function dot() {
-  const period = duration();
+// Independent phase and speed on each axis keep paths smooth and varied.
+// Even at the travel limit, neighboring dots have 22 - 16 - 2.7 = 3.3px clearance.
+function axis() {
   return {
-    fromX: offset(),
-    fromY: offset(),
-    toX: offset(),
-    toY: offset(),
-    elapsed: Math.random() * period,
-    period,
+    phase: Math.random() * 2 * Math.PI,
+    speed: (0.85 + Math.random() * 0.8) * (Math.random() < 0.5 ? -1 : 1),
+    amplitude: travel * (0.7 + 0.3 * Math.random()),
   };
 }
 
-export default function DotMesh() {
+function dot() {
+  return { x: axis(), y: axis() };
+}
+
+export default function DotMesh({
+  insidePlot = false,
+}: {
+  insidePlot?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -48,25 +44,12 @@ export default function DotMesh() {
       ctx.beginPath();
       rows.forEach((row, y) =>
         row.forEach((point, x) => {
-          point.elapsed += dt;
-          if (point.elapsed >= point.period) {
-            point.elapsed -= point.period;
-            point.period = duration();
-            point.fromX = point.toX;
-            point.fromY = point.toY;
-            point.toX = offset();
-            point.toY = offset();
-          }
-          const t = point.elapsed / point.period;
-          const blend = t * t * (3 - 2 * t);
+          point.x.phase += point.x.speed * dt;
+          point.y.phase += point.y.speed * dt;
           const cx =
-            (x + 0.5) * spacing +
-            point.fromX +
-            blend * (point.toX - point.fromX);
+            (x + 0.5) * spacing + Math.sin(point.x.phase) * point.x.amplitude;
           const cy =
-            (y + 0.5) * spacing +
-            point.fromY +
-            blend * (point.toY - point.fromY);
+            (y + 0.5) * spacing + Math.sin(point.y.phase) * point.y.amplitude;
           ctx.moveTo(cx + radius, cy);
           ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         }),
@@ -143,5 +126,11 @@ export default function DotMesh() {
       delete canvas.dataset.ready;
     };
   }, []);
-  return <canvas className="dot-mesh" ref={ref} aria-hidden="true" />;
+  return (
+    <canvas
+      className={insidePlot ? "plot-mesh" : "dot-mesh"}
+      ref={ref}
+      aria-hidden="true"
+    />
+  );
 }

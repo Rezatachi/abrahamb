@@ -211,6 +211,18 @@ figcaption div {
   background-size: 22px 22px;
   background-position: center;
 }
+.plot:has(.plot-mesh[data-ready]) {
+  background-image: none;
+}
+.plot-mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #88aebc;
+  opacity: 0.48;
+}
 .plot::before,
 .plot::after {
   content: "+";
@@ -545,7 +557,7 @@ body:has(.dot-mesh[data-ready])::before {
   pointer-events: none;
   z-index: -1;
   color: var(--ink);
-  opacity: 0.25;
+  opacity: 0.35;
 }
 .rail {
   background: color-mix(in srgb, var(--background) 90%, transparent);
